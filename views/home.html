@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Véspera — Onde seus dias acabam e seus sonhos começam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cor-primaria: #b48ad1; /* 🔹 Cor principal (roxinho do fundo) */
+      --cor-secundaria: #a374c4;
+      --cor-texto: #222;
+      --cor-texto-claro: #fff;
+      --cor-destaque: #7e57c2;
+      --fundo-noturno: #1a1a2e; /* 🔸 Cor do fundo modo noturno */
+      --texto-noturno: #f5f5f5; /* 🔸 Cor do texto no modo noturno */
+      --bg: #f1e6ff;
+      --card: #ffffff;
+      --primary: #6a3fa0;
+      --secondary: #b48ff2;
+      --dark-bg: #1e1e2e;
+      --dark-card: #2c2c3a;
+      --dark-text: #f5f5f5;
+      --text: #2e1f3e;
+    
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--cor-primaria);
+      color: var(--cor-texto);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 50px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img {
+      height: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 600;
+      margin: 0 12px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--cor-destaque);
+    }
+
+       .login-btn {
+      background: var(--primary);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .login-btn:hover { background: var(--secondary); }
+
+
+      .toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      background: var(--secondary);
+      border-radius: 20px;
+      padding: 4px 10px;
+      color: white;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .toggle span {
+      margin-left: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--cor-texto-claro);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--cor-texto-claro);
+      margin-bottom: 40px;
+    }
+
+    .hero img {
+      width: 80%;
+      max-width: 800px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* Carrossel */
+    .carousel-container {
+      position: relative;
+      width: 80%;
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      background: #f0f0f0;
+      min-height: 400px;
+    }
+
+    .carousel-slides {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+      z-index: 0;
+      visibility: hidden;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      z-index: 1;
+      visibility: visible;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #f0f0f0;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(106, 63, 160, 0.7);
+      color: white;
+      border: none;
+      padding: 15px 20px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      border-radius: 50%;
+      transition: all 0.3s;
+      z-index: 10;
+    }
+
+    .carousel-controls:hover {
+      background: rgba(106, 63, 160, 0.9);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .carousel-prev {
+      left: 20px;
+    }
+
+    .carousel-next {
+      right: 20px;
+    }
+
+    .carousel-indicators {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .carousel-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      border: 2px solid white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .carousel-indicator.active {
+      background: white;
+      transform: scale(1.2);
+    }
+
+    /* Botão modo noturno */
+    .modo-noturno {
+      position: absolute;
+      right: 50px;
+      top: 130px;
+      background: #fff;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 90px;
+      padding: 5px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .modo-noturno span {
+      font-size: 0.8rem;
+      color: #000;
+      margin-left: 8px;
+    }
+
+    .modo-btn {
+      background: var(--cor-destaque);
+      color: white;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s;
+    }
+
+    /* Conteúdo Principal */
+    .conteudo {
+      background: #f9f4ff;
+      padding: 50px 20px;
+      border-radius: 25px 25px 0 0;
+      margin-top: 60px;
+    }
+
+    .conteudo h2 {
+      color: var(--cor-destaque);
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .conteudo p {
+      max-width: 800px;
+      margin: 0 auto 30px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .tabela {
+      max-width: 700px;
+      margin: 40px auto;
+      border-collapse: collapse;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .tabela th, .tabela td {
+      padding: 15px;
+      text-align: left;
+    }
+
+    .tabela th {
+      background: var(--cor-secundaria);
+      color: white;
+    }
+
+    .tabela tr:nth-child(even) {
+      background: #f3eaff;
+    }
+
+    .tabela tr:hover {
+      background: #e3d5f9;
+      transition: 0.2s;
+    }
+
+    /* Equipe */
+    .equipe {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .membro {
+      text-align: center;
+      width: 130px;
+    }
+
+    .membro img {
+      width: 120px;
+      height: 120px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+
+    .membro img:hover {
+      transform: scale(1.05);
+    }
+
+    .membro h4 {
+      margin-top: 10px;
+      color: var(--cor-destaque);
+      font-size: 1rem;
+    }
+
+    .membro h4 a {
+      text-decoration: none;
+      color: var(--cor-destaque);
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .membro h4 a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Modal para exibir imagens dos integrantes */
+    .image-modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      animation: fadeIn 0.3s;
+    }
+
+    .image-modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .image-modal-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .image-modal-close:hover {
+      transform: scale(1.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--cor-secundaria);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 50px;
+      border-top: 3px solid #fff3;
+    }
+
+    .footer-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .footer-icons a {
+      color: white;
+      font-size: 1.3rem;
+      text-decoration: none;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .footer-icons a:hover {
+      color: #ffe1ff;
+      transform: translateY(-3px);
+    }
+
+    .contato {
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* ===== MODO NOTURNO ATIVO ===== */
+    body.dark-mode {
+      background: var(--fundo-noturno);
+      color: var(--texto-noturno);
+    }
+    body.dark-mode header {
+      background: #222;
+    }
+    body.dark-mode .hero h1,
+    body.dark-mode .hero p {
+      color: var(--texto-noturno);
+    }
+    body.dark-mode .conteudo {
+      background: #2a2a40;
+      color: var(--texto-noturno);
+    }
+    body.dark-mode footer {
+      background: #111;
+    }
+    body.dark-mode .carousel-controls {
+      background: rgba(180, 143, 242, 0.7);
+    }
+    body.dark-mode .carousel-controls:hover {
+      background: rgba(180, 143, 242, 0.9);
+    }
+
+    /* Chatbot Styles */
+    .chatbot-toggle {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #6a3fa0 0%, #b48ad1 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(106, 63, 160, 0.4);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      border: 4px solid #fff;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .chatbot-toggle:hover {
+      transform: scale(1.15) rotate(10deg);
+      animation: none;
+    }
+
+    .chatbot-toggle img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.2));
+    }
+
+    .chatbot-container {
+      position: fixed;
+      bottom: 130px;
+      right: 30px;
+      width: 380px;
+      height: 550px;
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(106, 63, 160, 0.3);
+      display: none;
+      flex-direction: column;
+      z-index: 1000;
+      overflow: hidden;
+      border: 3px solid #fff;
+      backdrop-filter: blur(10px);
+    }
+
+    .chatbot-header {
+      background: linear-gradient(135deg, #6a3fa0 0%, #b48ad1 100%);
+      color: white;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px dashed #e4ceff;
+    }
+
+    .chatbot-header h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .close-chat {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .close-chat:hover {
+      transform: scale(1.2);
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.03"><path d="M30,30 Q50,10 70,30 T90,30 T70,70 T30,70 T10,30 T30,30 Z" fill="%236a3fa0"/></svg>');
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 15px 20px;
+      border-radius: 25px;
+      font-size: 1rem;
+      line-height: 1.5;
+      position: relative;
+      animation: messageAppear 0.3s ease-out;
+    }
+
+    @keyframes messageAppear {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bot-message {
+      background: linear-gradient(135deg, #f1e6ff 0%, #e4ceff 100%);
+      align-self: flex-start;
+      border-bottom-left-radius: 8px;
+      border: 2px solid #b48ad1;
+      color: #6a3fa0;
+    }
+
+    .user-message {
+      background: linear-gradient(135deg, #6a3fa0 0%, #b48ad1 100%);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 8px;
+      border: 2px solid #e4ceff;
+    }
+
+    .chatbot-input {
+      display: flex;
+      padding: 20px;
+      border-top: 3px dashed #b48ad1;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .chatbot-input input {
+      flex: 1;
+      padding: 15px 20px;
+      border: 2px solid #b48ad1;
+      border-radius: 30px;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      color: #6a3fa0;
+    }
+
+    .chatbot-input input::placeholder {
+      color: #b48ad1;
+    }
+
+    .chatbot-input button {
+      background: linear-gradient(135deg, #6a3fa0 0%, #b48ad1 100%);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      margin-left: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(106, 63, 160, 0.4);
+    }
+
+    .chatbot-input button:hover {
+      transform: scale(1.1) rotate(10deg);
+    }
+
+    .option-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .option-btn {
+      background: linear-gradient(135deg, #e4ceff 0%, #b48ad1 100%);
+      border: 2px solid #fff;
+      border-radius: 25px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: white;
+      font-weight: 500;
+    }
+
+    .option-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(106, 63, 160, 0.3);
+    }
+
+    .routine-result {
+      background: linear-gradient(135deg, #f1e6ff 0%, #e4ceff 100%);
+      border-left: 5px solid #6a3fa0;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 15px;
+      border: 2px solid #b48ad1;
+    }
+
+    .routine-result h4 {
+      color: #6a3fa0;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+      border-bottom: 2px dashed #b48ad1;
+      padding-bottom: 8px;
+    }
+
+    .restart-btn {
+      background: linear-gradient(135deg, #6a3fa0 0%, #b48ad1 100%);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 15px;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(106, 63, 160, 0.3);
+    }
+
+    .restart-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(106, 63, 160, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .chatbot-container {
+        width: 320px;
+        height: 500px;
+        right: 20px;
+        bottom: 120px;
+      }
+      
+      .chatbot-toggle {
+        right: 20px;
+        bottom: 20px;
+        width: 70px;
+        height: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="/imagens/vespa.png" alt="Logo Véspera" onerror="console.error('Erro ao carregar vespa.png');">
+      <strong>Véspera</strong>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/diario">Diário</a>
+      <a href="/artigos">Artigos</a>
+    </nav>
+   <div style="display:flex; align-items:center; gap:10px;">
+      <div class="toggle" id="themeToggle">🌙 <span>Modo Noturno</span></div>
+      <a class="login-btn" href="/login">Login</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="modo-noturno" id="toggleModo">
+      <div class="modo-btn">🌙</div>
+      <span>Modo</span>
+    </div>
+    <h1>Véspera</h1>
+    <p>Onde os seus dias acabam e os seus sonhos começam</p>
+    <div class="carousel-container">
+      <div class="carousel-slides">
+        <div class="carousel-slide active">
+          <img src="/imagens/sono1.jpg" alt="Sono tranquilo" onerror="console.error('Erro ao carregar sono1.jpg'); this.style.display='none';">
+        </div>
+        <div class="carousel-slide">
+          <img src="/imagens/sono2.jpg" alt="Descanso" onerror="console.error('Erro ao carregar sono2.jpg'); this.style.display='none';">
+        </div>
+        <div class="carousel-slide">
+          <img src="/imagens/sono3.jpg" alt="Bem-estar" onerror="console.error('Erro ao carregar sono3.jpg'); this.style.display='none';">
+        </div>
+        <div class="carousel-slide">
+          <img src="/imagens/sono4.jpg" alt="Relaxamento" onerror="console.error('Erro ao carregar sono4.jpg'); this.style.display='none';">
+        </div>
+      </div>
+      <button class="carousel-controls carousel-prev" onclick="changeSlide(-1)">‹</button>
+      <button class="carousel-controls carousel-next" onclick="changeSlide(1)">›</button>
+      <div class="carousel-indicators">
+        <span class="carousel-indicator active" onclick="goToSlide(0)"></span>
+        <span class="carousel-indicator" onclick="goToSlide(1)"></span>
+        <span class="carousel-indicator" onclick="goToSlide(2)"></span>
+        <span class="carousel-indicator" onclick="goToSlide(3)"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="conteudo">
+    <h2>Quem somos nós?</h2>
+    <p>O Véspera é um site de cuidados com o sono e saúde mental. Ele funciona como um diário noturno digital, com dicas personalizadas e uma IA que cria rotinas específicas para cada usuário, com modo noturno que não prejudica os olhos.</p>
+
+    <table class="tabela">
+      <tr><th>Modo noturno</th><td>Coloque no modo noturno para ter uma experiência mais relaxante.</td></tr>
+      <tr><th>Diário</th><td>Escreva sobre seu dia e relaxe!</td></tr>
+      <tr><th>Veccky</th><td>Fale com a Veccky e ela fará uma rotina personalizada para você.</td></tr>
+      <tr><th>Artigos</th><td>Leia e aprenda sobre como dormir bem.</td></tr>
+    </table>
+
+    <div class="equipe">
+      <div class="membro"><img src="/imagens/Enzo.png" alt="Enzo" onerror="console.error('Erro ao carregar Enzo.png');"><h4><a href="#" onclick="openImageModal('/imagens/Enzo.png'); return false;">Enzo</a></h4></div>
+      <div class="membro"><img src="/imagens/larissa.png" alt="Larissa" onerror="console.error('Erro ao carregar larissa.png');"><h4><a href="#" onclick="openImageModal('/imagens/larissa.png'); return false;">Larissa</a></h4></div>
+      <div class="membro"><img src="/imagens/Matheus.png" alt="Matheus" onerror="console.error('Erro ao carregar Matheus.png');"><h4><a href="#" onclick="openImageModal('/imagens/Matheus.png'); return false;">Matheus</a></h4></div>
+      <div class="membro"><img src="/imagens/Myllena.png" alt="Mylena" onerror="console.error('Erro ao carregar Myllena.png');"><h4><a href="#" onclick="openImageModal('/imagens/Myllena.png'); return false;">Mylena</a></h4></div>
+      <div class="membro"><img src="/imagens/Vinicius.png" alt="Vinícius" onerror="console.error('Erro ao carregar Vinicius.png');"><h4><a href="#" onclick="openImageModal('/imagens/Vinicius.png'); return false;">Vinícius</a></h4></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-icons">
+      <a href="#">📷</a>
+      <a href="#">▶️</a>
+      <a href="#">❌</a>
+      <a href="#">📘</a>
+    </div>
+    <div class="contato">
+      <p>📞 (11) 55566-4444 | ✉️ vespera@gmail.com</p>
+      <p>©2025 Véspera — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Modal para exibir imagens dos integrantes -->
+  <div id="imageModal" class="image-modal">
+    <span class="image-modal-close" onclick="closeImageModal()">&times;</span>
+    <img id="modalImage" class="image-modal-content" src="" alt="Imagem do integrante">
+  </div>
+
+  <!-- Chatbot Veecky -->
+  <div class="chatbot-toggle" id="chatbotToggle">
+    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="Veecky" id="chatbotLogo">
+  </div>
+
+  <div class="chatbot-container" id="chatbotContainer">
+    <div class="chatbot-header">
+      <h3>🐝 Veecky - Sua Vespinha do Sono</h3>
+      <button class="close-chat" id="closeChat">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages"></div>
+    <div class="chatbot-input">
+      <input type="text" id="userInput" placeholder="Digite sua resposta... 💬">
+      <button id="sendMessage">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="20px" height="20px">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Carrossel de Imagens
+    let currentSlide = 0;
+    let carouselInterval;
+
+    function initCarousel() {
+      const slides = document.querySelectorAll('.carousel-slide');
+      const indicators = document.querySelectorAll('.carousel-indicator');
+      const totalSlides = slides.length;
+
+      if (totalSlides === 0) return;
+
+      function showSlide(index) {
+        // Garantir que o índice está dentro dos limites
+        if (index >= totalSlides) {
+          currentSlide = 0;
+        } else if (index < 0) {
+          currentSlide = totalSlides - 1;
+        } else {
+          currentSlide = index;
+        }
+
+        // Remover classe active de todos os slides e indicadores
+        slides.forEach(slide => slide.classList.remove('active'));
+        indicators.forEach(indicator => indicator.classList.remove('active'));
+
+        // Adicionar classe active ao slide e indicador atual
+        if (slides[currentSlide]) {
+          slides[currentSlide].classList.add('active');
+        }
+        if (indicators[currentSlide]) {
+          indicators[currentSlide].classList.add('active');
+        }
+      }
+
+      window.changeSlide = function(direction) {
+        showSlide(currentSlide + direction);
+        // Reiniciar o auto-play
+        clearInterval(carouselInterval);
+        startAutoPlay();
+      };
+
+      window.goToSlide = function(index) {
+        showSlide(index);
+        // Reiniciar o auto-play
+        clearInterval(carouselInterval);
+        startAutoPlay();
+      };
+
+      function startAutoPlay() {
+        carouselInterval = setInterval(() => {
+          showSlide(currentSlide + 1);
+        }, 5000);
+      }
+
+      // Inicializar carrossel
+      showSlide(0);
+      startAutoPlay();
+    }
+
+    // Modal de imagens dos integrantes
+    function openImageModal(imageSrc) {
+      const modal = document.getElementById('imageModal');
+      const modalImg = document.getElementById('modalImage');
+      modalImg.src = imageSrc;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeImageModal() {
+      const modal = document.getElementById('imageModal');
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Fechar modal ao clicar fora da imagem
+    window.onclick = function(event) {
+      const modal = document.getElementById('imageModal');
+      if (event.target === modal) {
+        closeImageModal();
+      }
+    }
+
+    // Fechar modal com tecla ESC
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeImageModal();
+      }
+    });
+
+    // Inicializar carrossel quando a página carregar
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCarousel);
+    } else {
+      // DOM já está carregado
+      initCarousel();
+    }
+
+    // Modo Noturno
+    const toggle = document.getElementById('toggleModo');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+    });
+
+    // Chatbot Veecky
+    const chatbotToggle = document.getElementById('chatbotToggle');
+    const chatbotContainer = document.getElementById('chatbotContainer');
+    const closeChat = document.getElementById('closeChat');
+    const chatbotMessages = document.getElementById('chatbotMessages');
+    const userInput = document.getElementById('userInput');
+    const sendMessage = document.getElementById('sendMessage');
+    const chatbotLogo = document.getElementById('chatbotLogo');
+
+    let currentQuestion = 0;
+    let userAnswers = {};
+    const questions = [
+      {
+        text: "🐝 Bom dia! Sou a Veecky, sua vespinha do sono! 💜 Qual é o seu nome?",
+        key: "name",
+        type: "text"
+      },
+      {
+        text: "💜 Que nome lindo! Agora me conta, qual é a sua idade? 🎂",
+        key: "age",
+        type: "number"
+      },
+      {
+        text: "🌙 Que horas você geralmente vai dormir? ⏰ (Ex: 22:30 ou 10:30)",
+        key: "bedtime",
+        type: "time"
+      },
+      {
+        text: "☀️ Que horas você precisa acordar? 🐦 (Ex: 06:00 ou 6:00)",
+        key: "waketime",
+        type: "time"
+      },
+      {
+        text: "😴 Você tem dificuldade para adormecer ou manter o sono? 💤",
+        key: "sleepProblems",
+        type: "options",
+        options: ["😪 Sim, para adormecer", "🔄 Sim, para manter o sono", "😫 Ambos", "😊 Não tenho problemas"]
+      }
+    ];
+
+    function toggleChat() {
+      if (chatbotContainer.style.display === 'flex') {
+        chatbotContainer.style.display = 'none';
+      } else {
+        chatbotContainer.style.display = 'flex';
+        if (currentQuestion === 0 && chatbotMessages.children.length === 0) {
+          addBotMessage(questions[0].text);
+        }
+      }
+    }
+
+    function addMessage(text, isUser = false) {
+      const messageDiv = document.createElement('div');
+      messageDiv.classList.add('message');
+      messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+      messageDiv.textContent = text;
+      chatbotMessages.appendChild(messageDiv);
+      if (!text.includes('Rotina de Sono Personalizada')) {
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+      }
+    }
+
+    function addBotMessage(text, options = null) {
+      addMessage(text, false);
+      
+      if (options) {
+        const optionsDiv = document.createElement('div');
+        optionsDiv.classList.add('option-buttons');
+        
+        options.forEach(option => {
+          const button = document.createElement('button');
+          button.classList.add('option-btn');
+          button.textContent = option;
+          button.addEventListener('click', () => {
+            const allOptionButtons = document.querySelectorAll('.option-buttons');
+            allOptionButtons.forEach(btnGroup => btnGroup.remove());
+            handleOptionClick(option);
+          });
+          optionsDiv.appendChild(button);
+        });
+        
+        chatbotMessages.appendChild(optionsDiv);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+      }
+    }
+
+    function handleOptionClick(option) {
+      addMessage(option, true);
+      
+      if (option === "🔁 Sim, quero refazer!" || option === "🔁 Sim, vamos lá!") {
+        setTimeout(() => {
+          restartQuestionnaire();
+        }, 800);
+      } else if (option === "😊 Não, obrigado!" || option === "😊 Agora não") {
+        setTimeout(() => {
+          addBotMessage("💜 Tudo bem! Estarei aqui se precisar. Tenha ótimas noites de sono! 🐝");
+          setTimeout(() => {
+            addBotMessage("Se mudar de ideia, é só me chamar! Quer tentar novamente?", ["🔁 Sim, vamos lá!", "😊 Agora não"]);
+          }, 3000);
+        }, 800);
+      } else {
+        if (!userAnswers[questions[currentQuestion].key]) {
+          handleUserResponse(option);
+        }
+      }
+    }
+
+    function isValidTime(timeString) {
+      const timeRegex = /^([0-1]?[0-9]|2[0-3])[:h]?([0-5][0-9])?$/;
+      return timeRegex.test(timeString.replace(/\s/g, ''));
+    }
+
+    function formatTime(timeString) {
+      let cleanTime = timeString.replace(/\s/g, '').replace('h', ':');
+      if (!cleanTime.includes(':')) {
+        cleanTime += ':00';
+      }
+      const [hours, minutes] = cleanTime.split(':');
+      const formattedHours = hours.padStart(2, '0');
+      const formattedMinutes = minutes.padEnd(2, '0');
+      return `${formattedHours}:${formattedMinutes}`;
+    }
+
+    function isValidAge(ageString) {
+      const age = parseInt(ageString);
+      return !isNaN(age) && age > 0 && age < 120;
+    }
+
+    function handleUserResponse(response) {
+      const currentQ = questions[currentQuestion];
+      
+      if (currentQ.type === "time") {
+        if (!isValidTime(response)) {
+          addMessage(response, true);
+          setTimeout(() => {
+            addBotMessage(`⏰ Isso não parece um horário válido! ${currentQ.text}`);
+          }, 800);
+          return;
+        }
+        userAnswers[currentQ.key] = formatTime(response);
+      } 
+      else if (currentQ.type === "number") {
+        if (!isValidAge(response)) {
+          addMessage(response, true);
+          setTimeout(() => {
+            addBotMessage(`🎂 Isso não parece uma idade válida! Por favor, digite um número entre 1 e 119. Qual é a sua idade?`);
+          }, 800);
+          return;
+        }
+        userAnswers[currentQ.key] = response;
+      }
+      else {
+        userAnswers[currentQ.key] = response;
+      }
+      
+      addMessage(response, true);
+      currentQuestion++;
+      
+      if (currentQuestion < questions.length) {
+        setTimeout(() => {
+          const nextQ = questions[currentQuestion];
+          if (nextQ.options) {
+            addBotMessage(nextQ.text, nextQ.options);
+          } else {
+            addBotMessage(nextQ.text);
+          }
+        }, 800);
+      } else {
+        setTimeout(() => {
+          generateSleepRoutine();
+        }, 800);
+      }
+    }
+
+    function generateSleepRoutine() {
+      const name = userAnswers.name || "você";
+      const age = parseInt(userAnswers.age) || 30;
+      const bedtime = userAnswers.bedtime || "22:00";
+      const waketime = userAnswers.waketime || "06:00";
+      const sleepProblems = userAnswers.sleepProblems || "Não tenho problemas";
+      
+      const [bedHour, bedMinute] = bedtime.split(':').map(Number);
+      const [wakeHour, wakeMinute] = waketime.split(':').map(Number);
+      
+      let sleepHours = wakeHour - bedHour;
+      if (sleepHours < 0) sleepHours += 24;
+      
+      let recommendations = [];
+      
+      if (sleepHours < 7) {
+        recommendations.push("🐝 Tente aumentar suas horas de sono para pelo menos 7 horas por noite");
+      } else if (sleepHours > 9) {
+        recommendations.push("💤 Você está dormindo mais do que o necessário. Tente reduzir para 7-9 horas");
+      }
+      
+      if (sleepProblems.includes("adormecer")) {
+        recommendations.push("📵 Evite telas (celular, TV) pelo menos 1 hora antes de dormir");
+        recommendations.push("🧘‍♀️ Tente técnicas de relaxamento como meditação ou respiração profunda");
+      }
+      
+      if (sleepProblems.includes("manter")) {
+        recommendations.push("☕ Evite cafeína após as 14h");
+        recommendations.push("🌡️ Mantenha o quarto escuro, silencioso e com temperatura agradável");
+      }
+      
+      if (age < 18) {
+        recommendations.push("👦 Como você é jovem, é importante dormir entre 8-10 horas por noite para um desenvolvimento saudável");
+      } else if (age > 60) {
+        recommendations.push("👵 Pessoas com mais de 60 anos podem precisar de menos sono, mas a qualidade é fundamental");
+      }
+      
+      chatbotMessages.innerHTML = '';
+      
+      let routineMessage = `
+        <div class="routine-result">
+          <h4>🌟 Rotina de Sono Personalizada para ${name}</h4>
+          <p>🛌 <strong>Horário de dormir:</strong> ${bedtime}</p>
+          <p>⏰ <strong>Horário de acordar:</strong> ${waketime}</p>
+          <p>💤 <strong>Total de horas de sono:</strong> ${sleepHours} horas</p>
+          <p>📝 <strong>Recomendações da Vespinha:</strong></p>
+          <ul style="list-style-type: none; padding-left: 0;">
+      `;
+      
+      recommendations.forEach(rec => {
+        routineMessage += `<li>🍯 ${rec}</li>`;
+      });
+      
+      routineMessage += `
+          </ul>
+          <p style="margin-top: 15px; font-weight: bold;">🐝 Lembre-se: consistência é a chave para uma boa rotina de sono! 💜</p>
+        </div>
+      `;
+      
+      const messageDiv = document.createElement('div');
+      messageDiv.innerHTML = routineMessage;
+      chatbotMessages.appendChild(messageDiv);
+      
+      setTimeout(() => {
+        const finalMessage = document.createElement('div');
+        finalMessage.classList.add('message', 'bot-message');
+        finalMessage.textContent = "💜 Obrigada por conversar comigo! Espero que essas dicas te ajudem a ter noites mais tranquilas! 🐝";
+        chatbotMessages.appendChild(finalMessage);
+        
+        setTimeout(() => {
+          addBotMessage("Quer fazer o questionário novamente para ajustar sua rotina?", ["🔁 Sim, quero refazer!", "😊 Não, obrigado!"]);
+        }, 1500);
+      }, 1000);
+    }
+
+    function restartQuestionnaire() {
+      currentQuestion = 0;
+      userAnswers = {};
+      chatbotMessages.innerHTML = '';
+      addBotMessage(questions[0].text);
+    }
+
+    // Event Listeners do Chatbot
+    chatbotToggle.addEventListener('click', toggleChat);
+    closeChat.addEventListener('click', toggleChat);
+
+    sendMessage.addEventListener('click', () => {
+      if (userInput.value.trim() !== '') {
+        const response = userInput.value.trim();
+        if (response === "🔁 Sim, quero refazer!" || response === "😊 Não, obrigado!" || 
+          response === "🔁 Sim, vamos lá!" || response === "😊 Agora não") {
+          handleOptionClick(response);
+        } else {
+          handleUserResponse(response);
+        }
+        userInput.value = '';
+      }
+    });
+
+    userInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && userInput.value.trim() !== '') {
+        const response = userInput.value.trim();
+        if (response === "🔁 Sim, quero refazer!" || response === "😊 Não, obrigado!" || 
+          response === "🔁 Sim, vamos lá!" || response === "😊 Agora não") {
+          handleOptionClick(response);
+        } else {
+          handleUserResponse(response);
+        }
+        userInput.value = '';
+      }
+    });
+
+    // Inicialização do Chatbot
+    window.addEventListener('load', () => {
+      chatbotLogo.src = "https://cdn-icons-png.flaticon.com/512/4712/4712035.png";
+    });
+  </script>
+</body>
+</html>
